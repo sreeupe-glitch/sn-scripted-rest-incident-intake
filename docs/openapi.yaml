@@ -1,0 +1,42 @@
+openapi: 3.0.3
+info:
+  title: Incident Intake (portfolio demo)
+  version: 1.0.0
+  description: Representative Scripted REST API for creating incidents from an upstream system. Synthetic example only.
+servers:
+  - url: https://YOUR-INSTANCE.service-now.com/api/x_portfolio/incident_intake/v1
+security:
+  - basicAuth: []
+paths:
+  /incidents:
+    post:
+      summary: Create an incident (idempotent on source_system + external_id)
+      requestBody:
+        required: true
+        content:
+          application/json:
+            schema: { $ref: '#/components/schemas/IncidentRequest' }
+      responses:
+        '201': { description: Created }
+        '200': { description: Already received; returns the existing incident }
+        '400': { description: Validation failed; body lists field-level errors }
+        '401': { description: Not authenticated }
+        '500': { description: Insert failed }
+components:
+  securitySchemes:
+    basicAuth: { type: http, scheme: basic }
+  schemas:
+    IncidentRequest:
+      type: object
+      additionalProperties: false
+      required: [source_system, external_id, short_description, caller_email, impact, urgency]
+      properties:
+        source_system: { type: string, maxLength: 40, pattern: '^[A-Za-z0-9_-]+$' }
+        external_id: { type: string, maxLength: 64 }
+        short_description: { type: string, maxLength: 160 }
+        description: { type: string, maxLength: 4000 }
+        caller_email: { type: string, format: email }
+        impact: { type: integer, enum: [1, 2, 3] }
+        urgency: { type: integer, enum: [1, 2, 3] }
+        category: { type: string, enum: [software, hardware, network, inquiry, database] }
+        correlation_ts: { type: string, format: date-time }
