@@ -1,0 +1,20 @@
+{
+  "_note": "Synthetic payloads for this portfolio project. example.com addresses only.",
+  "valid": [
+    { "source_system": "demo_claims", "external_id": "EXT-1001", "short_description": "Claim batch export failed",
+      "description": "Nightly export job returned status 500 for batch 42.", "caller_email": "pat.demo@example.com",
+      "impact": 2, "urgency": 2, "category": "software", "correlation_ts": "2026-11-30T03:15:00Z" }
+  ],
+  "invalid": [
+    { "case": "bad email", "expect_field": "caller_email",
+      "payload": { "source_system": "demo_claims", "external_id": "EXT-1002", "short_description": "x", "caller_email": "not-an-email", "impact": 2, "urgency": 2 } },
+    { "case": "impact out of range", "expect_field": "impact",
+      "payload": { "source_system": "demo_claims", "external_id": "EXT-1003", "short_description": "x", "caller_email": "a@example.com", "impact": 5, "urgency": 2 } },
+    { "case": "bad category", "expect_field": "category",
+      "payload": { "source_system": "demo_claims", "external_id": "EXT-1004", "short_description": "x", "caller_email": "a@example.com", "impact": 2, "urgency": 2, "category": "printers" } },
+    { "case": "bad timestamp", "expect_field": "correlation_ts",
+      "payload": { "source_system": "demo_claims", "external_id": "EXT-1005", "short_description": "x", "caller_email": "a@example.com", "impact": 2, "urgency": 2, "correlation_ts": "yesterday" } },
+    { "case": "source system with spaces", "expect_field": "source_system",
+      "payload": { "source_system": "demo claims", "external_id": "EXT-1006", "short_description": "x", "caller_email": "a@example.com", "impact": 2, "urgency": 2 } }
+  ]
+}
